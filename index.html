@@ -3,223 +3,115 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title> Kitabi Hub </title>
+  <title>مكتبتي — مكتبة الكتب والكتيبات الجامعية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <link rel="stylesheet" href="./style.css">
-</head>
-<body>
-  <header>
-  <div class="wrap">
-    <div class="top-bar">
-      <div>
-        <h1 style="margin:0; font-size:1.45rem;">محاضرات المواد والباوربوينت</h1>
-        <small style="color:var(--muted);">كل مادة في بوردر مستقل مع إبراز أكثر ملف باوربوينت زيارةً.</small>
-      </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <a href="./index.html" class="btn">← الكتب الدراسية</a>
-        <button type="button" id="adminToggleBtn" class="btn btn-primary">دخول المشرف</button>
-      </div>
-    </div>
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --surface: rgba(255, 255, 255, 0.94);
+      --text: #13222b;
+      --muted: #556975;
+      --primary: #0f6b5b;
+      --primary-hover: #0b5245;
+      --accent: #e6f3f0;
+      --border: #dde5e2;
+      --danger: #b42318;
+      --danger-bg: #fef3f2;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(19, 34, 43, 0.06);
+    }
 
-    <!-- لوحة المشرف لإضافة بوردر وربطه بملفات Storage -->
-    <section class="admin-box" id="adminBox">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
-        <h2 style="margin:0; font-size:1.15rem;">إضافة بوردر جديد وربطه بملفات Supabase Storage</h2>
-        <button type="button" id="logoutAdminBtn" class="btn btn-danger">تسجيل الخروج</button>
-      </div>
+    * { box-sizing: border-box; }
 
-      <form id="createBorderForm">
-        <div class="form-row">
-          <div class="field">
-            <label for="borderTitle">اسم البوردر / المادة *</label>
-            <input id="borderTitle" type="text" class="control" required placeholder="مثال: محاضرات مقدمة علوم الحاسب">
-          </div>
-          <div class="field">
-            <label for="borderCourseCode">كود المادة (اختياري)</label>
-            <input id="borderCourseCode" type="text" class="control" placeholder="مثال: CS101">
-          </div>
-          <div class="field">
-            <label for="borderYear">الفرقة الدراسية (اختياري)</label>
-            <input id="borderYear" type="text" class="control" placeholder="مثال: الفرقة الأولى">
-          </div>
-        </div>
+    body {
+      margin: 0;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image: url('./study-pattern.svg');
+      background-repeat: repeat;
+      background-size: 320px 320px;
+      min-height: 100vh;
+      line-height: 1.65;
+    }
 
-        <div class="field" style="margin-bottom:14px;">
-          <label>اختر الملفات من Supabase Storage (باكيت Books) لربطها بهذا البوردر:</label>
-          <div id="storageFilesPicker" class="storage-picker">
-            <span style="color:var(--muted); font-size:0.85rem;">جاري جلب ملفات Storage...</span>
-          </div>
-        </div>
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
 
-        <button type="submit" class="btn btn-primary" id="saveBorderBtn">حفظ البوردر وربط الملفات</button>
-        <div id="borderStatus" class="msg"></div>
-      </form>
-    </section>
+    /* Header */
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
 
-    <!-- مكان عرض البوردرات -->
-    <section class="borders-stack" id="bordersContainer">
-      <div style="text-align:center; padding:32px; color:var(--muted);">جاري تحميل البوردرات والمحاضرات...</div>
-    </section>
-  </div>
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
 
-  <!-- نافذة تسجيل دخول المشرف -->
-  <div id="loginBackdrop" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); align-items:center; justify-content:center; padding:16px; z-index:40;">
-    <div style="background:#fff; border-radius:16px; padding:22px; width:min(400px,100%);">
-      <h2 style="margin:0 0 12px;">دخول المشرف</h2>
-      <form id="adminLoginForm">
-        <div class="field" style="margin-bottom:10px;">
-          <label>البريد الإلكتروني</label>
-          <input type="email" id="loginEmail" class="control" required>
-        </div>
-        <div class="field" style="margin-bottom:14px;">
-          <label>كلمة المرور</label>
-          <input type="password" id="loginPassword" class="control" required>
-        </div>
-        <div style="display:flex; gap:8px;">
-          <button type="submit" class="btn btn-primary" style="flex:1;">دخول</button>
-          <button type="button" id="cancelLoginBtn" class="btn">إلغاء</button>
-        </div>
-        <div id="loginMsg" class="msg"></div>
-      </form>
-    </div>
-  </div>
-    <div class="container nav">
-      <a href="./" class="brand">
-        <div class="brand-badge">K</div>
-        <div>
-          <p class="brand-title">Kitabi Hub</p>
-          <p class="brand-sub">مكتبة الكتب والكتيبات الجامعية المجانية للطلاب</p>
-        </div>
-      </a>
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
 
-      <div class="nav-actions" id="authControls">
-        <button class="btn" id="openLoginBtn" type="button">دخول المشرف</button>
-      </div>
-    </div>
-  </header>
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
 
-  <main class="container">
-    <section class="hero">
-      <div class="hero-card">
-        <div>
-          <h1>كتب ومقررات الكلية في مكان واحد</h1>
-          <p>تصفح وافتح وحمّل ملفات PDF الخاصة بالمواد الدراسية مجاناً وبسهولة للطلاب.</p>
-        </div>
-        <div class="stats-box">
-          <div class="stat">
-            <span class="stat-num" id="totalBooksCount">0</span>
-            <span class="stat-label">كتاب متاح</span>
-          </div>
-          <div class="stat">
-            <span class="stat-num">100%</span>
-            <span class="stat-label">متاح للطلاب مجاناً</span>
-          </div>
-        </div>
-      </div>
-    </section>
+    .brand-title { font-size: 1.25rem; font-weight: 800; margin: 0; }
+    .brand-sub { font-size: 0.82rem; color: var(--muted); margin: 0; }
 
-    <section class="controls">
-      <input
-        type="search"
-        id="searchInput"
-        class="search-input"
-        placeholder="ابحث باسم الكتاب أو كود المادة (مثل: Calculus أو CS101)..."
-      >
-      <select id="yearFilter" class="filter-select">
-        <option value="ALL">كل الفرق الدراسية</option>
-      </select>
-    </section>
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
-    <section class="admin-panel" id="adminPanel">
-      <div class="admin-header">
-        <div>
-          <h2 style="margin:0; font-size:1.15rem;">إضافة كتاب جديد إلى المكتبة</h2>
-          <small style="color:var(--muted);">يرفع ملف PDF مباشرة إلى باكيت Books ويسجله في قاعدة البيانات.</small>
-        </div>
-        <button class="btn btn-danger" id="logoutBtn" type="button">تسجيل الخروج</button>
-      </div>
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.2s ease;
+    }
 
-      <form id="uploadBookForm" class="admin-grid">
-        <div class="form-group">
-          <label for="bookTitle">عنوان الكتاب *</label>
-          <input id="bookTitle" type="text" class="form-control" required placeholder="مثال: Calculus 1">
-        </div>
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
 
-        <div class="form-group">
-          <label for="courseCode">كود المادة</label>
-          <input id="courseCode" type="text" class="form-control" placeholder="مثال: MATH101">
-        </div>
-
-        <div class="form-group">
-          <label for="academicYear">الفرقة الدراسية</label>
-          <input id="academicYear" type="text" class="form-control" placeholder="مثال: الفرقة الأولى">
-        </div>
-
-        <div class="form-group">
-          <label for="semester">الفصل الدراسي</label>
-          <input id="semester" type="text" class="form-control" placeholder="مثال: الترم الأول">
-        </div>
-
-        <div class="form-group">
-          <label for="bookLanguage">اللغة</label>
-          <select id="bookLanguage" class="form-control">
-            <option value="ar">العربية</option>
-            <option value="en">الإنجليزية</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="pdfFile">ملف الكتاب (PDF) *</label>
-          <input id="pdfFile" type="file" class="form-control" accept="application/pdf" required>
-        </div>
-
-        <div class="form-group full">
-          <label for="bookDesc">نبذة مختصرة</label>
-          <input id="bookDesc" type="text" class="form-control" placeholder="وصف مختصر للمقرر أو محتوى الكتاب">
-        </div>
-
-        <div class="form-group full">
-          <button type="submit" class="btn btn-primary" id="submitBookBtn">رفع ونشر الكتاب</button>
-          <div id="uploadStatus" class="status-msg"></div>
-        </div>
-      </form>
-    </section>
-
-    <section class="books-grid" id="booksGrid">
-      <div class="empty-state">جاري تحميل الكتب من المكتبة...</div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">مكتبتي — منصة الكتب الدراسية للطلاب</div>
-  </footer>
-
-  <!-- Login Modal -->
-  <div class="modal-backdrop" id="loginModal">
-    <div class="modal">
-      <h2>تسجيل دخول المشرف</h2>
-      <p>أدخل بريدك الإلكتروني وكلمة المرور لإدارة كتب المكتبة.</p>
-      <form id="loginForm">
-        <div class="form-group" style="margin-bottom:12px;">
-          <label for="adminEmail">البريد الإلكتروني</label>
-          <input id="adminEmail" type="email" class="form-control" required>
-        </div>
-        <div class="form-group" style="margin-bottom:16px;">
-          <label for="adminPassword">كلمة المرور</label>
-          <input id="adminPassword" type="password" class="form-control" required>
-        </div>
-        <div style="display:flex; gap:10px;">
-          <button type="submit" class="btn btn-primary" style="flex:1;">دخول</button>
-          <button type="button" class="btn" id="closeLoginBtn">إلغاء</button>
-        </div>
-        <div id="loginStatus" class="status-msg"></div>
-      </form>
-    </div>
-  </div>
-
-    <script src="./main.js"></script>
-</body>
-</html>
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--
