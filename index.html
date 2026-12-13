@@ -43,7 +43,6 @@
       margin: 0 auto;
     }
 
-    /* Header */
     header {
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(10px);
@@ -142,7 +141,6 @@
       color: #fff;
     }
 
-    /* Hero */
     .hero { padding: 36px 0 20px; }
 
     .hero-card {
@@ -177,7 +175,6 @@
     .stat-num { font-size: 1.5rem; font-weight: 800; color: var(--primary); display: block; }
     .stat-label { font-size: 0.85rem; color: var(--muted); }
 
-    /* Controls */
     .controls {
       margin: 22px 0;
       background: var(--surface);
@@ -205,7 +202,6 @@
     .search-input { flex: 1 1 260px; }
     .filter-select { min-width: 180px; }
 
-    /* Admin Panel */
     .admin-panel {
       display: none;
       margin: 22px 0;
@@ -237,7 +233,6 @@
     .form-group label { font-size: 0.88rem; font-weight: 700; }
     .form-group.full { grid-column: 1 / -1; }
 
-    /* Books Grid */
     .books-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -314,7 +309,6 @@
       color: var(--muted);
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -367,7 +361,7 @@
       </a>
 
       <div class="nav-actions">
-        <a href="./lectures.html" class="btn btn-soft" newtab="true">📊 محاضرات الباوربوينت</a>
+        <a href="./lectures.html" class="btn btn-soft">📊 محاضرات الباوربوينت</a>
         <div id="authControls" style="display:flex; align-items:center; gap:8px;">
           <button class="btn" id="openLoginBtn" type="button">دخول المشرف</button>
         </div>
@@ -471,7 +465,6 @@
     <div class="container">مكتبتي — منصة الكتب الدراسية للطلاب</div>
   </footer>
 
-  <!-- Login Modal -->
   <div class="modal-backdrop" id="loginModal">
     <div class="modal">
       <h2>تسجيل دخول المشرف</h2>
@@ -604,68 +597,58 @@
         return matchesYear && matchesQuery;
       });
 
-      totalBooksCount.textContent = allBooks.length;
+      totalBooksCount.textContent = String(filtered.length);
 
       if (!filtered.length) {
-        booksGrid.innerHTML = `<div class="empty-state">لا توجد كتب مطابقة للبحث الحالي.</div>`;
+        booksGrid.innerHTML = '<div class="empty-state">لا توجد كتب مطابقة لبحثك.</div>';
         return;
       }
 
       booksGrid.innerHTML = filtered.map((book) => {
         const pdfUrl = getBookPdfUrl(book);
-        const sizeText = formatBytes(book.file_size_bytes);
-        const langText = book.language === 'en' ? 'إنجليزي' : 'عربي';
+        const meta = [book.academic_year, book.semester].filter(Boolean).join(' • ');
+        const deleteButton = admin
+          ? `<button class="btn btn-soft delete-book-btn" type="button" data-book-id="${escapeHtml(book.id)}">حذف</button>`
+          : '';
+        const downloadButton = pdfUrl
+          ? `<a class="btn btn-primary" href="${escapeHtml(pdfUrl)}" target="_blank" rel="noopener noreferrer">عرض / تحميل</a>`
+          : '<span class="empty-state">الملف غير متاح</span>';
 
         return `
           <article class="book-card">
-            <div>
-              <div class="book-top">
-                <span class="tag">${escapeHtml(book.course_code || 'مقرر دراسي')}</span>
-                <span class="year-tag">${escapeHtml(book.academic_year || 'عام')}</span>
-              </div>
-              <h3 class="book-title">${escapeHtml(book.title)}</h3>
-              <p class="book-desc">${escapeHtml(book.description || 'كتاب دراسي متاح للطلاب مجاناً.')}</p>
-            </div>
-
-            <div>
-              <div class="book-meta">
-                <span>اللغة: ${langText}</span>
-                <span>${book.semester ? escapeHtml(book.semester) : ''}</span>
-                <span>${sizeText}</span>
-              </div>
-
-              <div class="book-actions" style="margin-top:12px;">
-                ${
-                  pdfUrl
-                    ? `
-                      <a href="${escapeHtml(pdfUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">فتح PDF</a>
-                      <a href="${escapeHtml(pdfUrl)}" download class="btn btn-soft">تحميل</a>
-                    `
-                    : `<button class="btn" type="button" disabled>الملف غير متاح</button>`
-                }
-                ${
-                  admin
-                    ? `<button class="btn btn-danger" type="button" onclick="handleDeleteBook('${escapeHtml(book.id)}', '${escapeHtml(book.storage_object_path || '')}')">حذف</button>`
-                    : ''
-                }
-              </div>
+            <h3>${escapeHtml(book.title)}</h3>
+            ${book.subtitle ? `<p class="book-subtitle">${escapeHtml(book.subtitle)}</p>` : ''}
+            ${meta ? `<p class="book-meta">${escapeHtml(meta)}</p>` : ''}
+            ${book.course_code ? `<p class="book-meta">رمز المقرر: ${escapeHtml(book.course_code)}</p>` : ''}
+            ${book.description ? `<p>${escapeHtml(book.description)}</p>` : ''}
+            ${book.file_size ? `<p class="book-meta">الحجم: ${escapeHtml(formatBytes(book.file_size))}</p>` : ''}
+            <div class="book-actions">
+              ${downloadButton}
+              ${deleteButton}
             </div>
           </article>
         `;
       }).join('');
+
+      if (admin) {
+        document.querySelectorAll('.delete-book-btn').forEach((button) => {
+          button.addEventListener('click', async () => {
+            const bookId = button.dataset.bookId;
+            if (!bookId || !window.confirm('هل تريد حذف هذا الكتاب؟')) return;
+            await deleteBook(bookId);
+          });
+        });
+      }
     }
 
     async function loadBooks() {
-      booksGrid.innerHTML = `<div class="empty-state">جاري تحميل الكتب...</div>`;
-
       const { data, error } = await supabaseClient
-        .from('college_library_view')
+        .from('books')
         .select('*')
         .order('created_at', { ascending: false });
 
       if (error) {
-        console.error('Error loading books:', error);
-        booksGrid.innerHTML = `<div class="empty-state">تعذر تحميل الكتب حالياً. تأكد من إعدادات قاعدة البيانات والـ RLS.</div>`;
+        booksGrid.innerHTML = '<div class="empty-state">تعذر تحميل الكتب.</div>';
         return;
       }
 
@@ -674,14 +657,9 @@
       renderBooks();
     }
 
-    window.handleDeleteBook = async function(bookId, storageObjectPath) {
-      if (!isAdminUser(currentUser)) {
-        alert('غير مسموح لك بحذف الكتب.');
-        return;
-      }
-
-      const confirmed = confirm('هل أنت متأكد من حذف هذا الكتاب نهائياً؟');
-      if (!confirmed) return;
+    async function deleteBook(bookId) {
+      const book = allBooks.find((item) => item.id === bookId);
+      if (!book) return;
 
       const { error: dbError } = await supabaseClient
         .from('books')
@@ -689,140 +667,41 @@
         .eq('id', bookId);
 
       if (dbError) {
-        console.error('Delete book error:', dbError);
-        alert('حدث خطأ أثناء حذف الكتاب من قاعدة البيانات.');
+        window.alert('تعذر حذف الكتاب.');
         return;
       }
 
-      if (storageObjectPath) {
-        const { error: storageError } = await supabaseClient.storage
-          .from(BOOKS_BUCKET)
-          .remove([storageObjectPath]);
-
-        if (storageError) {
-          console.warn('Storage remove warning:', storageError);
-        }
+      if (book.storage_object_path) {
+        await supabaseClient.storage
+          .from(book.storage_bucket || BOOKS_BUCKET)
+          .remove([book.storage_object_path]);
       }
 
-      await loadBooks();
-    };
+      allBooks = allBooks.filter((item) => item.id !== bookId);
+      populateYearFilter(allBooks);
+      renderBooks();
+    }
 
-    document.getElementById('uploadBookForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const statusEl = document.getElementById('uploadStatus');
-      const submitBtn = document.getElementById('submitBookBtn');
+    async function handleLogin(event) {
+      event.preventEvent;
+      event.preventDefault();
 
-      if (!isAdminUser(currentUser)) {
-        statusEl.className = 'status-msg status-err';
-        statusEl.textContent = 'يجب تسجيل الدخول بحساب مشرف أولاً.';
-        return;
-      }
-
-      const title = document.getElementById('bookTitle').value.trim();
-      const courseCode = document.getElementById('courseCode').value.trim() || null;
-      const academicYear = document.getElementById('academicYear').value.trim() || null;
-      const semester = document.getElementById('semester').value.trim() || null;
-      const language = document.getElementById('bookLanguage').value;
-      const description = document.getElementById('bookDesc').value.trim() || null;
-      const fileInput = document.getElementById('pdfFile');
-      const file = fileInput.files[0];
-
-      if (!title || !file) {
-        statusEl.className = 'status-msg status-err';
-        statusEl.textContent = 'يرجى إدخال عنوان الكتاب واختيار ملف PDF.';
-        return;
-      }
-
-      submitBtn.disabled = true;
-      statusEl.className = 'status-msg';
-      statusEl.textContent = 'جاري رفع ملف PDF إلى التخزين...';
-
-      const safeFileName = `${Date.now()}_${file.name.replace(/\s+/g, '_')}`;
-
-      const { error: uploadError } = await supabaseClient.storage
-        .from(BOOKS_BUCKET)
-        .upload(safeFileName, file, {
-          contentType: 'application/pdf',
-          upsert: false
-        });
-
-      if (uploadError) {
-        console.error('Upload error:', uploadError);
-        statusEl.className = 'status-msg status-err';
-        statusEl.textContent = `فشل رفع الملف: ${uploadError.message}`;
-        submitBtn.disabled = false;
-        return;
-      }
-
-      statusEl.textContent = 'جاري حفظ بيانات الكتاب في قاعدة البيانات...';
-
-      const { data: insertedBook, error: bookError } = await supabaseClient
-        .from('books')
-        .insert({
-          title,
-          course_code: courseCode,
-          academic_year: academicYear,
-          semester,
-          language,
-          description
-        })
-        .select('id')
-        .single();
-
-      if (bookError) {
-        console.error('Book insert error:', bookError);
-        statusEl.className = 'status-msg status-err';
-        statusEl.textContent = `تم رفع الملف لكن تعذر حفظ بيانات الكتاب: ${bookError.message}`;
-        submitBtn.disabled = false;
-        return;
-      }
-
-      const { error: fileRowError } = await supabaseClient
-        .from('book_files')
-        .insert({
-          book_id: insertedBook.id,
-          storage_bucket: BOOKS_BUCKET,
-          storage_object_path: safeFileName,
-          mime_type: 'application/pdf',
-          file_size_bytes: file.size
-        });
-
-      if (fileRowError) {
-        console.error('book_files insert error:', fileRowError);
-        statusEl.className = 'status-msg status-err';
-        statusEl.textContent = `تم حفظ الكتاب لكن تعذر ربط الملف: ${fileRowError.message}`;
-        submitBtn.disabled = false;
-        return;
-      }
-
-      statusEl.className = 'status-msg status-ok';
-      statusEl.textContent = 'تم رفع الكتاب ونشره بنجاح!';
-      e.target.reset();
-      submitBtn.disabled = false;
-      await loadBooks();
-    });
-
-    document.getElementById('loginForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const loginStatus = document.getElementById('loginStatus');
       const email = document.getElementById('adminEmail').value.trim();
       const password = document.getElementById('adminPassword').value;
+      const status = document.getElementById('loginStatus');
 
-      loginStatus.className = 'status-msg';
-      loginStatus.textContent = 'جاري تسجيل الدخول...';
-
+      status.textContent = 'جاري تسجيل الدخول...';
       const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
 
       if (error) {
-        loginStatus.className = 'status-msg status-err';
-        loginStatus.textContent = 'بيانات الدخول غير صحيحة.';
+        status.textContent = 'فشل تسجيل الدخول.';
         return;
       }
 
       currentUser = data.user;
-      renderAuthUI();
       loginModal.classList.remove('active');
-    });
+      renderAuthUI();
+    }
 
     async function handleLogout() {
       await supabaseClient.auth.signOut();
@@ -830,27 +709,24 @@
       renderAuthUI();
     }
 
+    searchInput.addEventListener('input', renderBooks);
+    yearFilter.addEventListener('change', renderBooks);
+    document.getElementById('loginForm').addEventListener('submit', handleLogin);
     document.getElementById('closeLoginBtn').addEventListener('click', () => {
       loginModal.classList.remove('active');
     });
 
-    document.getElementById('logoutBtn').addEventListener('click', handleLogout);
-    searchInput.addEventListener('input', renderBooks);
-    yearFilter.addEventListener('change', renderBooks);
+    supabaseClient.auth.getSession().then(({ data }) => {
+      currentUser = data.session?.user || null;
+      renderAuthUI();
+    });
 
-    async function init() {
-      const { data: { session } } = await supabaseClient.auth.getSession();
+    supabaseClient.auth.onAuthStateChange((_event, session) => {
       currentUser = session?.user || null;
       renderAuthUI();
-      await loadBooks();
+    });
 
-      supabaseClient.auth.onAuthStateChange((_event, nextSession) => {
-        currentUser = nextSession?.user || null;
-        renderAuthUI();
-      });
-    }
-
-    init();
+    loadBooks();
   </script>
 </body>
 </html>
