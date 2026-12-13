@@ -1,15 +1,23 @@
 // Public browser configuration only. Never put a Supabase secret/service-role key here.
+const SUPABASE_URL = 'https://rumjsozzlapdyzcrxgri.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_6Mos-e7w6fBb8TB921QPrw_pGxKs-oj';
+const BOOKS_BUCKET = 'Books';
+
 window.LIBRARY_CONFIG = {
-  url: 'https://yyskcbxzcneetgcugyzx.supabase.co',
-  publishableKey: 'sb_publishable_b7uwr7YMEJmYz3HjovdhXQ_PajYrPF_'
+  url: SUPABASE_URL,
+  publishableKey: SUPABASE_PUBLISHABLE_KEY,
+  bucket: BOOKS_BUCKET
 };
+
 const ADMIN_EMAILS = [
   'johanlieberto984@gmail.com',
   'basilkhalil2072008@gmail.com'
 ];
 
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
 // التحقق هل المستخدم الحالي مسجل دخول كأدمن
-async function isCurrentUserAdmin(supabaseClient) {
+async function isCurrentUserAdmin(supabaseClient = supabase) {
   const { data: { user } } = await supabaseClient.auth.getUser();
   if (!user || !user.email) return false;
   return ADMIN_EMAILS.includes(user.email.toLowerCase());
@@ -25,7 +33,7 @@ async function deleteBook(supabaseClient, bookId, storageFilePath = null) {
 
   // 1. حذف سجل الكتاب من الجدول
   const { error: dbError } = await supabaseClient
-    .from('books') // غيّر اسم الجدول إذا كان مختلفاً
+    .from('books')
     .delete()
     .eq('id', bookId);
 
@@ -38,7 +46,7 @@ async function deleteBook(supabaseClient, bookId, storageFilePath = null) {
   // 2. حذف الملف من Storage إذا كان محفوظاً هناك
   if (storageFilePath) {
     const { error: storageError } = await supabaseClient.storage
-      .from('books-bucket') // غيّر اسم الـ bucket إذا كان مختلفاً
+      .from(BOOKS_BUCKET)
       .remove([storageFilePath]);
 
     if (storageError) {
@@ -49,6 +57,3 @@ async function deleteBook(supabaseClient, bookId, storageFilePath = null) {
   alert('تم حذف الكتاب بنجاح.');
   // أعد استدعاء دالة عرض الكتب لتحديث الصفحة
 }
-const supabaseUrl = 'https://rumjsozzlapdyzcrxgri.supabase.co';
-const supabaseKey = 'sb_publishable_6Mos-e7w6fBb8TB921QPrw_pGxKs-oj';
-const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
