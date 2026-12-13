@@ -19,6 +19,9 @@
       --accent: #e6f3f0;
       --border: #dde5e2;
       --frame-border: #1d4ed8;
+      --gold-bg: #fffbeb;
+      --gold-border: #f59e0b;
+      --gold-text: #92400e;
       --danger: #b42318;
       --danger-bg: #fef3f2;
       --radius: 16px;
@@ -39,7 +42,10 @@
       line-height: 1.65;
     }
 
-    .container { width: min(1180px, 92%); margin: 0 auto; }
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
 
     header {
       background: rgba(255, 255, 255, 0.94);
@@ -50,85 +56,342 @@
       z-index: 20;
     }
 
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 0; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
-    .brand-badge { width: 44px; height: 44px; border-radius: 12px; background: var(--primary); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 1.15rem; }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
     .brand-title { font-size: 1.25rem; font-weight: 800; margin: 0; }
     .brand-sub { font-size: 0.82rem; color: var(--muted); margin: 0; }
-    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
     .btn {
-      border: 1px solid var(--border); background: #fff; color: var(--text);
-      padding: 9px 16px; border-radius: 10px; font-family: inherit; font-size: 0.9rem;
-      font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex;
-      align-items: center; justify-content: center; gap: 6px; transition: 0.2s ease;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.2s ease;
     }
 
     .btn:hover { border-color: var(--primary); color: var(--primary); }
-    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: #fff; }
-    .btn-soft { background: var(--accent); border-color: transparent; color: var(--primary); }
-    .btn-danger { background: var(--danger-bg); border-color: #fecdca; color: var(--danger); }
-    .btn-danger:hover { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #fff;
+    }
+
+    .btn-soft {
+      background: var(--accent);
+      border-color: transparent;
+      color: var(--primary);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      border-color: #fecdca;
+      color: var(--danger);
+    }
+
+    .btn-danger:hover {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
 
     .page-head {
-      margin: 26px 0 20px; background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 22px 26px; box-shadow: var(--shadow);
-      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      margin: 26px 0 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     .page-head h1 { margin: 0 0 4px; font-size: clamp(1.35rem, 2.6vw, 1.9rem); font-weight: 800; }
     .page-head p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 
     .admin-panel {
-      display: none; margin-bottom: 26px; background: var(--surface);
-      border: 2px solid var(--primary); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+      display: none;
+      margin-bottom: 26px;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
     }
 
     .admin-panel.active { display: block; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 16px; }
-    .field { display: flex; flex-direction: column; gap: 6px; }
-    .field label { font-size: 0.88rem; font-weight: 700; }
-    .control { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-family: inherit; font-size: 0.92rem; background: #fff; color: var(--text); }
 
-    .storage-box {
-      border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #fafcfb;
-      max-height: 240px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 8px; margin-bottom: 16px;
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
     }
 
-    .storage-check { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 0.85rem; cursor: pointer; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 0.88rem; font-weight: 700; }
 
-    .borders-list { display: flex; flex-direction: column; gap: 26px; padding-bottom: 48px; }
-    .subject-border { background: var(--surface); border: 2px solid var(--frame-border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
-    .subject-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
-    .subject-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .subject-name { margin: 0; font-size: 1.28rem; font-weight: 800; color: var(--text); }
+    .control {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
 
-    .files-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 16px; }
-    .file-card { display: flex; align-items: stretch; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: #fff; transition: transform 0.18s ease, box-shadow 0.18s ease; }
-    .file-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06); }
-    .file-side { width: 92px; min-width: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; font-weight: 800; padding: 8px; text-align: center; }
+    .storage-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fafcfb;
+      max-height: 240px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .storage-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .borders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      padding-bottom: 48px;
+    }
+
+    .subject-border {
+      background: var(--surface);
+      border: 2px solid var(--frame-border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .subject-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .subject-name {
+      margin: 0;
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .most-visited-box {
+      background: var(--gold-bg);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .most-visited-badge {
+      display: inline-block;
+      background: var(--gold-border);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .most-visited-title {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold-text);
+    }
+
+    .files-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 16px;
+    }
+
+    .file-card {
+      display: flex;
+      align-items: stretch;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .file-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    .file-side {
+      width: 92px;
+      min-width: 92px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      padding: 8px;
+      text-align: center;
+    }
+
     .side-ppt { background: linear-gradient(135deg, #c2410c, #ea580c); }
     .side-pdf { background: linear-gradient(135deg, #991b1b, #dc2626); }
 
-    .file-main { padding: 12px 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-width: 0; }
-    .file-link { color: #1d4ed8; font-weight: 700; font-size: 0.95rem; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+    .file-main {
+      padding: 12px 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .file-link {
+      color: #1d4ed8;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+    }
+
     .file-link:hover { text-decoration: underline; }
-    .file-meta { font-size: 0.8rem; color: var(--muted); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
-    .empty-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 36px 20px; text-align: center; color: var(--muted); }
+    .file-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .empty-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
     .modal-backdrop.active { display: flex; }
-    .modal { width: min(420px, 100%); background: #fff; border-radius: var(--radius); padding: 24px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2); }
-    .modal-wide { width: min(640px, 100%); max-height: 90vh; overflow-y: auto; }
+
+    .modal {
+      width: min(420px, 100%);
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
 
     .status-msg { margin-top: 10px; font-size: 0.88rem; font-weight: 700; }
     .status-ok { color: var(--primary); }
     .status-err { color: var(--danger); }
 
-    footer { text-align: center; padding: 20px 0 36px; color: var(--muted); font-size: 0.88rem; }
+    footer {
+      text-align: center;
+      padding: 20px 0 36px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
   </style>
 </head>
 <body>
@@ -141,6 +404,7 @@
           <p class="brand-sub">مكتبة الكتب والمحاضرات الجامعية المجانية للطلاب</p>
         </div>
       </a>
+
       <div class="nav-actions">
         <a href="./index.html" class="btn btn-soft">📚 الكتب الدراسية</a>
         <div id="authBox"></div>
@@ -152,7 +416,7 @@
     <section class="page-head">
       <div>
         <h1>محاضرات الباوربوينت حسب المادة</h1>
-        <p>كل مادة داخل بوردر مستقل مع ترتيب الملفات وتحديد الأكثر زيارة.</p>
+        <p>كل مادة داخل بوردر مستقل مع إبراز أكثر ملف باوربوينت زيارةً من الطلاب.</p>
       </div>
       <a href="./index.html" class="btn">← العودة للكتب</a>
     </section>
@@ -165,6 +429,7 @@
         </div>
         <button type="button" class="btn btn-danger" id="panelLogoutBtn">تسجيل الخروج</button>
       </div>
+
       <form id="createBorderForm">
         <div class="form-grid">
           <div class="field">
@@ -180,12 +445,14 @@
             <input id="academicYear" type="text" class="control" placeholder="مثال: الفرقة الأولى">
           </div>
         </div>
+
         <div class="field">
           <label>ملفات Supabase Storage (باكيت Books):</label>
           <div id="storagePicker" class="storage-box">
             <span style="color:var(--muted); font-size:0.85rem;">جاري جلب الملفات...</span>
           </div>
         </div>
+
         <button type="submit" class="btn btn-primary" id="saveBorderBtn">حفظ البوردر وربط الملفات</button>
         <div id="borderStatus" class="status-msg"></div>
       </form>
@@ -199,21 +466,6 @@
   <footer>
     <div class="container">مكتبتي — محاضرات المواد والباوربوينت للطلاب</div>
   </footer>
-
-  <div class="modal-backdrop" id="editBorderModal">
-    <div class="modal modal-wide">
-      <h2 style="margin:0 0 4px;" id="editBorderModalTitle">تعديل ملفات البوردر</h2>
-      <p style="margin:0 0 14px; color:var(--muted); font-size:0.88rem;">علّم لإضافة ملف جديد إلى البوردر، أو أزل العلامة لحذف ملف من البوردر مع الحفاظ على عدد زيارات الملفات القائمة.</p>
-      <form id="editBorderFilesForm">
-        <div id="editStoragePicker" class="storage-box" style="max-height:300px;"></div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button type="submit" class="btn btn-primary" id="saveEditBorderBtn" style="flex:1;">حفظ التعديلات</button>
-          <button type="button" class="btn" id="closeEditBorderModal">إلغاء</button>
-        </div>
-        <div id="editBorderStatus" class="status-msg"></div>
-      </form>
-    </div>
-  </div>
 
   <div class="modal-backdrop" id="loginModal">
     <div class="modal">
@@ -241,33 +493,59 @@
     const SUPABASE_URL = 'https://rumjsozzlapdyzcrxgri.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_6Mos-e7w6fBb8TB921QPrw_pGxKs-oj';
     const STORAGE_BUCKET = 'Books';
-    const ADMIN_EMAILS = ['johanlieberto984@gmail.com'];
+
+    const ADMIN_EMAILS = [
+      'johanlieberto984@gmail.com'
+    ];
 
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-    let currentUser = null, bucketFiles = [], borders = [], borderFiles = [], editingBorderId = null;
+
+    let currentUser = null;
+    let bucketFiles = [];
+    let borders = [];
+    let borderFiles = [];
 
     const adminPanel = document.getElementById('adminPanel');
     const authBox = document.getElementById('authBox');
     const storagePicker = document.getElementById('storagePicker');
     const bordersList = document.getElementById('bordersList');
     const loginModal = document.getElementById('loginModal');
-    const editBorderModal = document.getElementById('editBorderModal');
-    const editStoragePicker = document.getElementById('editStoragePicker');
 
-    function isAdmin(user) { return Boolean(user && user.email && ADMIN_EMAILS.includes(user.email.toLowerCase())); }
-    function esc(v) { return String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-    function getPublicUrl(bucket, objectPath) { return sb.storage.from(bucket || STORAGE_BUCKET).getPublicUrl(objectPath).data?.publicUrl || '#'; }
-    function fileKind(path) { return String(path || '').toLowerCase().endsWith('.pdf') ? 'pdf' : 'ppt'; }
+    function isAdmin(user) {
+      return Boolean(user && user.email && ADMIN_EMAILS.includes(user.email.toLowerCase()));
+    }
+
+    function esc(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getPublicUrl(bucket, objectPath) {
+      const { data } = sb.storage.from(bucket || STORAGE_BUCKET).getPublicUrl(objectPath);
+      return data?.publicUrl || '#';
+    }
+
+    function fileKind(path) {
+      return String(path || '').toLowerCase().endsWith('.pdf') ? 'pdf' : 'ppt';
+    }
 
     async function listBucketFilesRecursive(prefix = '') {
       const { data, error } = await sb.storage.from(STORAGE_BUCKET).list(prefix, { limit: 200 });
       if (error || !data) return [];
+
       let all = [];
       for (const item of data) {
         if (!item.name) continue;
         const fullPath = prefix ? `${prefix}/${item.name}` : item.name;
-        if (item.id === null) all = all.concat(await listBucketFilesRecursive(fullPath));
-        else all.push(fullPath);
+        if (item.id === null) {
+          const nested = await listBucketFilesRecursive(fullPath);
+          all = all.concat(nested);
+        } else {
+          all.push(fullPath);
+        }
       }
       return all;
     }
@@ -277,6 +555,7 @@
         storagePicker.innerHTML = `<span style="color:var(--muted); font-size:0.85rem;">لا توجد ملفات في باكيت ${esc(STORAGE_BUCKET)}.</span>`;
         return;
       }
+
       storagePicker.innerHTML = bucketFiles.map((filePath, idx) => `
         <label class="storage-check">
           <input type="checkbox" name="storageFileChoice" value="${esc(filePath)}" id="file_opt_${idx}">
@@ -288,8 +567,12 @@
     function renderAuth() {
       const admin = isAdmin(currentUser);
       adminPanel.classList.toggle('active', admin);
+
       if (currentUser) {
-        authBox.innerHTML = `<span style="font-size:0.84rem; color:var(--muted);">${esc(currentUser.email)}</span><button type="button" class="btn btn-danger" id="headerLogoutBtn">خروج</button>`;
+        authBox.innerHTML = `
+          <span style="font-size:0.84rem; color:var(--muted);">${esc(currentUser.email)}</span>
+          <button type="button" class="btn btn-danger" id="headerLogoutBtn">خروج</button>
+        `;
         document.getElementById('headerLogoutBtn').addEventListener('click', logout);
       } else {
         authBox.innerHTML = `<button type="button" class="btn btn-primary" id="openLoginBtn">دخول المشرف</button>`;
@@ -302,86 +585,110 @@
 
     window.trackFileOpen = async function(fileRowId) {
       const item = borderFiles.find(f => f.id === fileRowId);
-      if (item) { item.views_count = (item.views_count || 0) + 1; renderBorders(); }
+      if (item) {
+        item.views_count = (item.views_count || 0) + 1;
+        renderBorders();
+      }
       await sb.rpc('increment_border_file_views', { file_row_id: fileRowId });
     };
 
-    window.openEditBorderModal = function(borderId) {
-      if (!isAdmin(currentUser)) return;
-      const border = borders.find(b => b.id === borderId);
-      if (!border) return;
-
-      editingBorderId = borderId;
-      document.getElementById('editBorderModalTitle').textContent = `تعديل ملفات بوردر: ${border.title}`;
-      document.getElementById('editBorderStatus').textContent = '';
-
-      const attachedPaths = new Set(
-        borderFiles.filter(f => f.border_id === borderId).map(f => f.storage_object_path)
-      );
-
-      if (!bucketFiles.length) {
-        editStoragePicker.innerHTML = `<span style="color:var(--muted); font-size:0.85rem;">لا توجد ملفات في باكيت ${esc(STORAGE_BUCKET)}.</span>`;
-      } else {
-        editStoragePicker.innerHTML = bucketFiles.map((filePath, idx) => {
-          const checkedAttr = attachedPaths.has(filePath) ? 'checked' : '';
-          return `
-            <label class="storage-check">
-              <input type="checkbox" name="editBorderFileChoice" value="${esc(filePath)}" id="edit_file_${idx}" ${checkedAttr}>
-              <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${esc(filePath)}">${esc(filePath)}</span>
-            </label>
-          `;
-        }).join('');
-      }
-
-      editBorderModal.classList.add('active');
-    };
-
     window.removeBorder = async function(borderId) {
-      if (!isAdmin(currentUser) || !confirm('هل تريد حذف هذا البوردر؟')) return;
+      if (!isAdmin(currentUser)) return;
+      if (!confirm('هل تريد حذف هذا البوردر؟')) return;
       const { error } = await sb.from('lecture_borders').delete().eq('id', borderId);
-      if (error) return alert(error.message);
+      if (error) {
+        alert(error.message);
+        return;
+      }
       await loadData();
     };
 
     function renderBorders() {
       const admin = isAdmin(currentUser);
+
       if (!borders.length) {
         bordersList.innerHTML = `<div class="empty-box">لا توجد بوردرات مواد مضافة حالياً.</div>`;
         return;
       }
+
       bordersList.innerHTML = borders.map((border) => {
-        const linkedFiles = borderFiles.filter(f => f.border_id === border.id).sort((a, b) => (b.views_count || 0) - (a.views_count || 0));
+        const linkedFiles = borderFiles
+          .filter(f => f.border_id === border.id)
+          .sort((a, b) => (b.views_count || 0) - (a.views_count || 0));
+
+        const topFile = linkedFiles[0];
+        const topUrl = topFile ? getPublicUrl(topFile.storage_bucket, topFile.storage_object_path) : '#';
+
         return `
           <article class="subject-border">
             <div class="subject-top">
               <div>
                 <h2 class="subject-name">${esc(border.title)}</h2>
-                <small style="color:var(--muted);">${border.course_code ? `كود المادة: ${esc(border.course_code)} • ` : ''}${border.academic_year ? `${esc(border.academic_year)} • ` : ''}عدد الملفات: ${linkedFiles.length}</small>
+                <small style="color:var(--muted);">
+                  ${border.course_code ? `كود المادة: ${esc(border.course_code)} • ` : ''}
+                  ${border.academic_year ? `${esc(border.academic_year)} • ` : ''}
+                  عدد الملفات: ${linkedFiles.length}
+                </small>
               </div>
-              ${admin ? `
-                <div class="subject-actions">
-                  <button type="button" class="btn btn-soft" onclick="openEditBorderModal('${esc(border.id)}')">✏️ تعديل الملفات</button>
-                  <button type="button" class="btn btn-danger" onclick="removeBorder('${esc(border.id)}')">حذف البوردر</button>
-                </div>
-              ` : ''}
+              ${
+                admin
+                  ? `<button type="button" class="btn btn-danger" onclick="removeBorder('${esc(border.id)}')">حذف البوردر</button>`
+                  : ''
+              }
             </div>
-            ${linkedFiles.length ? `
-              <div class="files-grid">
-                ${linkedFiles.map((fileRow) => {
-                  const url = getPublicUrl(fileRow.storage_bucket, fileRow.storage_object_path);
-                  const isPdf = fileKind(fileRow.storage_object_path) === 'pdf';
-                  return `
-                    <div class="file-card">
-                      <div class="file-side ${isPdf ? 'side-pdf' : 'side-ppt'}"><span>${isPdf ? 'PDF' : 'PPTX'}</span><small style="font-size:0.72rem;">${isPdf ? 'مستند' : 'باوربوينت'}</small></div>
-                      <div class="file-main">
-                        <a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="file-link" title="${esc(fileRow.display_title)}" onclick="trackFileOpen('${esc(fileRow.id)}')">${esc(fileRow.display_title)}</a>
-                        <div class="file-meta"><span>${isPdf ? 'PDF' : 'Microsoft PowerPoint'}</span><span>👁 ${fileRow.views_count || 0}</span></div>
+
+            ${
+              topFile
+                ? `
+                  <div class="most-visited-box">
+                    <div>
+                      <span class="most-visited-badge">🔥 الأكثر زيارة في هذه المادة (${topFile.views_count || 0} زيارة)</span>
+                      <h3 class="most-visited-title">${esc(topFile.display_title)}</h3>
+                    </div>
+                    <a
+                      href="${esc(topUrl)}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn-primary"
+                      onclick="trackFileOpen('${esc(topFile.id)}')"
+                    >
+                      فتح الملف الأكثر زيارة
+                    </a>
+                  </div>
+                `
+                : `<p style="color:var(--muted); margin:0 0 12px;">لا توجد ملفات مرتبطة بهذا البوردر بعد.</p>`
+            }
+
+            <div class="files-grid">
+              ${linkedFiles.map((fileRow) => {
+                const url = getPublicUrl(fileRow.storage_bucket, fileRow.storage_object_path);
+                const isPdf = fileKind(fileRow.storage_object_path) === 'pdf';
+                return `
+                  <div class="file-card">
+                    <div class="file-side ${isPdf ? 'side-pdf' : 'side-ppt'}">
+                      <span>${isPdf ? 'PDF' : 'PPTX'}</span>
+                      <small style="font-size:0.72rem;">${isPdf ? 'مستند' : 'باوربوينت'}</small>
+                    </div>
+                    <div class="file-main">
+                      <a
+                        href="${esc(url)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="file-link"
+                        title="${esc(fileRow.display_title)}"
+                        onclick="trackFileOpen('${esc(fileRow.id)}')"
+                      >
+                        ${esc(fileRow.display_title)}
+                      </a>
+                      <div class="file-meta">
+                        <span>${isPdf ? 'PDF' : 'Microsoft PowerPoint'}</span>
+                        <span>👁 ${fileRow.views_count || 0}</span>
                       </div>
                     </div>
-                  `;
-                }).join('')}
-              </div>
-            ` : `<p style="color:var(--muted); margin:0;">لا توجد ملفات مرتبطة بهذا البوردر بعد.</p>`}
+                  </div>
+                `;
+              }).join('')}
+            </div>
           </article>
         `;
       }).join('');
@@ -392,101 +699,66 @@
         sb.from('lecture_borders').select('*').order('created_at', { ascending: false }),
         sb.from('lecture_border_files').select('*').order('views_count', { ascending: false })
       ]);
+
       borders = bRes.data || [];
       borderFiles = fRes.data || [];
       renderBorders();
     }
 
-    document.getElementById('editBorderFilesForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!isAdmin(currentUser) || !editingBorderId) return;
-
-      const statusEl = document.getElementById('editBorderStatus');
-      const saveBtn = document.getElementById('saveEditBorderBtn');
-      saveBtn.disabled = true;
-      statusEl.className = 'status-msg';
-      statusEl.textContent = 'جاري تحديث ملفات البوردر...';
-
-      const desiredPaths = new Set(
-        [...document.querySelectorAll('input[name="editBorderFileChoice"]:checked')].map(el => el.value)
-      );
-      const currentRows = borderFiles.filter(f => f.border_id === editingBorderId);
-      const currentPaths = new Set(currentRows.map(r => r.storage_object_path));
-
-      const rowsToRemove = currentRows.filter(r => !desiredPaths.has(r.storage_object_path));
-      const pathsToAdd = [...desiredPaths].filter(p => !currentPaths.has(p));
-
-      for (const row of rowsToRemove) {
-        const { error: delErr } = await sb.from('lecture_border_files').delete().eq('id', row.id);
-        if (delErr) {
-          statusEl.className = 'status-msg status-err';
-          statusEl.textContent = `تعذر إزالة ملف: ${delErr.message}`;
-          saveBtn.disabled = false;
-          return;
-        }
-      }
-
-      if (pathsToAdd.length > 0) {
-        const newRows = pathsToAdd.map((objPath) => ({
-          border_id: editingBorderId,
-          display_title: objPath.split('/').pop(),
-          storage_bucket: STORAGE_BUCKET,
-          storage_object_path: objPath,
-          file_type: fileKind(objPath)
-        }));
-        const { error: insErr } = await sb.from('lecture_border_files').insert(newRows);
-        if (insErr) {
-          statusEl.className = 'status-msg status-err';
-          statusEl.textContent = `تعذر إضافة ملف: ${insErr.message}`;
-          saveBtn.disabled = false;
-          return;
-        }
-      }
-
-      statusEl.className = 'status-msg status-ok';
-      statusEl.textContent = 'تم حفظ تعديلات البوردر بنجاح!';
-      saveBtn.disabled = false;
-      await loadData();
-      setTimeout(() => {
-        editBorderModal.classList.remove('active');
-        editingBorderId = null;
-      }, 450);
-    });
-
-    document.getElementById('closeEditBorderModal').addEventListener('click', () => {
-      editBorderModal.classList.remove('active');
-      editingBorderId = null;
-    });
-
     document.getElementById('createBorderForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const statusEl = document.getElementById('borderStatus');
       const saveBtn = document.getElementById('saveBorderBtn');
-      if (!isAdmin(currentUser)) return;
+
+      if (!isAdmin(currentUser)) {
+        statusEl.className = 'status-msg status-err';
+        statusEl.textContent = 'يجب تسجيل الدخول كمشرف أولاً.';
+        return;
+      }
 
       const title = document.getElementById('borderTitle').value.trim();
       const courseCode = document.getElementById('courseCode').value.trim() || null;
       const academicYear = document.getElementById('academicYear').value.trim() || null;
       const selectedPaths = [...document.querySelectorAll('input[name="storageFileChoice"]:checked')].map(i => i.value);
+
       if (!title) return;
 
       saveBtn.disabled = true;
       statusEl.className = 'status-msg';
       statusEl.textContent = 'جاري إنشاء البوردر وربط الملفات...';
 
-      const { data: created, error: bErr } = await sb.from('lecture_borders').insert({ title, course_code: courseCode, academic_year: academicYear }).select('id').single();
-      if (bErr) { statusEl.className = 'status-msg status-err'; statusEl.textContent = bErr.message; saveBtn.disabled = false; return; }
+      const { data: created, error: bErr } = await sb
+        .from('lecture_borders')
+        .insert({ title, course_code: courseCode, academic_year: academicYear })
+        .select('id')
+        .single();
+
+      if (bErr) {
+        statusEl.className = 'status-msg status-err';
+        statusEl.textContent = `تعذر إنشاء البوردر: ${bErr.message}`;
+        saveBtn.disabled = false;
+        return;
+      }
 
       if (selectedPaths.length > 0) {
-        const rows = selectedPaths.map((objPath) => ({
-          border_id: created.id,
-          display_title: objPath.split('/').pop(),
-          storage_bucket: STORAGE_BUCKET,
-          storage_object_path: objPath,
-          file_type: fileKind(objPath)
-        }));
+        const rows = selectedPaths.map((objPath) => {
+          const fileName = objPath.split('/').pop();
+          return {
+            border_id: created.id,
+            display_title: fileName,
+            storage_bucket: STORAGE_BUCKET,
+            storage_object_path: objPath,
+            file_type: fileKind(objPath)
+          };
+        });
+
         const { error: fErr } = await sb.from('lecture_border_files').insert(rows);
-        if (fErr) { statusEl.className = 'status-msg status-err'; statusEl.textContent = fErr.message; saveBtn.disabled = false; return; }
+        if (fErr) {
+          statusEl.className = 'status-msg status-err';
+          statusEl.textContent = `تم إنشاء البوردر لكن حدث خطأ في ربط الملفات: ${fErr.message}`;
+          saveBtn.disabled = false;
+          return;
+        }
       }
 
       statusEl.className = 'status-msg status-ok';
@@ -499,25 +771,40 @@
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const loginStatus = document.getElementById('loginStatus');
-      const { data, error } = await sb.auth.signInWithPassword({
-        email: document.getElementById('emailInput').value.trim(),
-        password: document.getElementById('passwordInput').value
-      });
-      if (error) { loginStatus.className = 'status-msg status-err'; loginStatus.textContent = 'بيانات الدخول غير صحيحة.'; return; }
+      const email = document.getElementById('emailInput').value.trim();
+      const password = document.getElementById('passwordInput').value;
+
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        loginStatus.className = 'status-msg status-err';
+        loginStatus.textContent = 'بيانات الدخول غير صحيحة.';
+        return;
+      }
+
       currentUser = data.user;
       loginModal.classList.remove('active');
       renderAuth();
       renderBorders();
     });
 
-    async function logout() { await sb.auth.signOut(); currentUser = null; renderAuth(); renderBorders(); }
-    document.getElementById('closeLoginModal').addEventListener('click', () => loginModal.classList.remove('active'));
+    async function logout() {
+      await sb.auth.signOut();
+      currentUser = null;
+      renderAuth();
+      renderBorders();
+    }
+
+    document.getElementById('closeLoginModal').addEventListener('click', () => {
+      loginModal.classList.remove('active');
+    });
+
     document.getElementById('panelLogoutBtn').addEventListener('click', logout);
 
     (async function init() {
       const { data: { session } } = await sb.auth.getSession();
       currentUser = session?.user || null;
       renderAuth();
+
       bucketFiles = await listBucketFilesRecursive('');
       renderStoragePicker();
       await loadData();
