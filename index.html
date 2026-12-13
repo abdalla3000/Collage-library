@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مكتبتي — مكتبة الكتب والكتيبات الجامعية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="./" class="brand">
+        <div class="brand-badge">م</div>
+        <div>
+          <p class="brand-title">مكتبتي</p>
+          <p class="brand-sub">مكتبة الكتب والكتيبات الجامعية المجانية للطلاب</p>
+        </div>
+      </a>
+
+      <div class="nav-actions" id="authControls">
+        <button class="btn" id="openLoginBtn" type="button">دخول المشرف</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <div>
+          <h1>كتب ومقررات الكلية في مكان واحد</h1>
+          <p>تصفح وافتح وحمّل ملفات PDF الخاصة بالمواد الدراسية مجاناً وبسهولة للطلاب.</p>
+        </div>
+        <div class="stats-box">
+          <div class="stat">
+            <span class="stat-num" id="totalBooksCount">0</span>
+            <span class="stat-label">كتاب متاح</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">100%</span>
+            <span class="stat-label">متاح للطلاب مجاناً</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <input
+        type="search"
+        id="searchInput"
+        class="search-input"
+        placeholder="ابحث باسم الكتاب أو كود المادة (مثل: Calculus أو CS101)..."
+      >
+      <select id="yearFilter" class="filter-select">
+        <option value="ALL">كل الفرق الدراسية</option>
+      </select>
+    </section>
+
+    <section class="admin-panel" id="adminPanel">
+      <div class="admin-header">
+        <div>
+          <h2 style="margin:0; font-size:1.15rem;">إضافة كتاب جديد إلى المكتبة</h2>
+          <small style="color:var(--muted);">يرفع ملف PDF مباشرة إلى باكيت Books ويسجله في قاعدة البيانات.</small>
+        </div>
+        <button class="btn btn-danger" id="logoutBtn" type="button">تسجيل الخروج</button>
+      </div>
+
+      <form id="uploadBookForm" class="admin-grid">
+        <div class="form-group">
+          <label for="bookTitle">عنوان الكتاب *</label>
+          <input id="bookTitle" type="text" class="form-control" required placeholder="مثال: Calculus 1">
+        </div>
+
+        <div class="form-group">
+          <label for="courseCode">كود المادة</label>
+          <input id="courseCode" type="text" class="form-control" placeholder="مثال: MATH101">
+        </div>
+
+        <div class="form-group">
+          <label for="academicYear">الفرقة الدراسية</label>
+          <input id="academicYear" type="text" class="form-control" placeholder="مثال: الفرقة الأولى">
+        </div>
+
+        <div class="form-group">
+          <label for="semester">الفصل الدراسي</label>
+          <input id="semester" type="text" class="form-control" placeholder="مثال: الترم الأول">
+        </div>
+
+        <div class="form-group">
+          <label for="bookLanguage">اللغة</label>
+          <select id="bookLanguage" class="form-control">
+            <option value="ar">العربية</option>
+            <option value="en">الإنجليزية</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="pdfFile">ملف الكتاب (PDF) *</label>
+          <input id="pdfFile" type="file" class="form-control" accept="application/pdf" required>
+        </div>
+
+        <div class="form-group full">
+          <label for="bookDesc">نبذة مختصرة</label>
+          <input id="bookDesc" type="text" class="form-control" placeholder="وصف مختصر للمقرر أو محتوى الكتاب">
+        </div>
+
+        <div class="form-group full">
+          <button type="submit" class="btn btn-primary" id="submitBookBtn">رفع ونشر الكتاب</button>
+          <div id="uploadStatus" class="status-msg"></div>
+        </div>
+      </form>
+    </section>
+
+    <section class="books-grid" id="booksGrid">
+      <div class="empty-state">جاري تحميل الكتب من المكتبة...</div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">مكتبتي — منصة الكتب الدراسية للطلاب</div>
+  </footer>
+
+  <!-- Login Modal -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal">
+      <h2>تسجيل دخول المشرف</h2>
+      <p>أدخل بريدك الإلكتروني وكلمة المرور لإدارة كتب المكتبة.</p>
+      <form id="loginForm">
+        <div class="form-group" style="margin-bottom:12px;">
+          <label for="adminEmail">البريد الإلكتروني</label>
+          <input id="adminEmail" type="email" class="form-control" required>
+        </div>
+        <div class="form-group" style="margin-bottom:16px;">
+          <label for="adminPassword">كلمة المرور</label>
+          <input id="adminPassword" type="password" class="form-control" required>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button type="submit" class="btn btn-primary" style="flex:1;">دخول</button>
+          <button type="button" class="btn" id="closeLoginBtn">إلغاء</button>
+        </div>
+        <div id="loginStatus" class="status-msg"></div>
+      </form>
+    </div>
+  </div>
+
+    <script src="./main.js"></script>
+</body>
+</html>
