@@ -432,3 +432,5 @@
         grid-template-columns: 1fr;
       }
     }
+.subject-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.modal-wide { width: min(640px, 100%); max-height: 90vh; overflow-y: auto; }
