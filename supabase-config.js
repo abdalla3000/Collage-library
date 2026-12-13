@@ -49,3 +49,6 @@ async function deleteBook(supabaseClient, bookId, storageFilePath = null) {
   alert('تم حذف الكتاب بنجاح.');
   // أعد استدعاء دالة عرض الكتب لتحديث الصفحة
 }
+const supabaseUrl = 'https://rumjsozzlapdyzcrxgri.supabase.co';
+const supabaseKey = 'sb_publishable_6Mos-e7w6fBb8TB921QPrw_pGxKs-oj';
+const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
